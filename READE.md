@@ -21,6 +21,29 @@ Instead of relying on behavioral shift operators (`<<`), the design implements c
 | `2'b10` | Stage 2 | Shift left by 2 | `{Din[1], Din[0], 1'b0, 1'b0}` |
 | `2'b11` | Stage 1 + Stage 2 | Shift left by 3 | `{Din[0], 1'b0, 1'b0, 1'b0}` |
 
+
+
+
+
+### Logarithmic Architecture
+
+The number of stages required for an N-bit logarithmic barrel shifter is:
+
+\[
+Stages = log_2(N)
+\]
+
+For a 4-bit barrel shifter:
+
+\[
+Stages = log_2(4) = 2
+\]
+
+Therefore, the design requires:
+- 2 shifting stages.
+- 4 multiplexers per stage.
+- 8 total 2:1 multiplexers.
+
 ---
 
 ## Repository Structure
